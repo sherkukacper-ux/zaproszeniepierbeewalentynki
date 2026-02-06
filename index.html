@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walentynki ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 50%, #ffb6c1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 3s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            font-size: 3rem;
+            color: #ff1493;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #ff1493;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.3);
+            animation: imageFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes imageFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .question {
+            font-size: 2rem;
+            color: #333;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        .btn-no {
+            background: #e0e0e0;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-no:hover {
+            transform: translate(10px, -10px);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #ffd1e6, #ffb6c1);
+            color: #8b0066;
+            box-shadow: 0 5px 15px rgba(139, 0, 102, 0.15);
+        }
+
+        .response {
+            margin-top: 40px;
+            font-size: 1.5rem;
+            min-height: 50px;
+            display: none;
+        }
+
+        .response.yes {
+            color: #ff1493;
+            font-weight: bold;
+            animation: slideIn 0.5s ease;
+        }
+
+        .response.no {
+            color: #666;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .heart-small {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            animation: heartBeat 0.6s ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(0.95); }
+            5% { transform: scale(1.1); }
+            39% { transform: scale(0.85); }
+            45% { transform: scale(1); }
+            60% { transform: scale(0.95); }
+            100% { transform: scale(0.9); }
+        }
+
+        @keyframes glitch {
+            0% { clip-path: inset(0 0 0 0); transform: translate(0,0); }
+            20% { clip-path: inset(10% 0 70% 0); transform: translate(-5px, -3px) skewX(-3deg); }
+            40% { clip-path: inset(0 0 60% 0); transform: translate(5px, 3px) skewX(3deg); }
+            60% { clip-path: inset(30% 0 30% 0); transform: translate(-3px, 2px) skewX(-2deg); }
+            80% { clip-path: inset(0 0 40% 0); transform: translate(3px, -2px) skewX(2deg); }
+            100% { clip-path: inset(0 0 0 0); transform: translate(0,0); }
+        }
+
+        .glitch {
+            animation: glitch 0.9s steps(3) 1;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(-15deg) scale(1); }
+            25% { transform: rotate(15deg) scale(1.08); }
+            50% { transform: rotate(-10deg) scale(1); }
+            75% { transform: rotate(10deg) scale(1.08); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-background" id="heartsBackground"></div>
+
+    <div class="container">
+        <div class="title">❤️ Walentynki ❤️</div>
+        <img src="moje_zdjecie.png" alt="Moje zdjęcie" class="profile-image">
+        <div class="question">Tamara, spędzisz ze mną Walentynki?</div>
+        
+        <div class="buttons-container">
+            <button class="btn btn-yes" onclick="answerYes()">💕 TAK 💕</button>
+            <button class="btn btn-no" onclick="answerNo()">Nie</button>
+        </div>
+
+        <div class="response" id="response"></div>
+    </div>
+
+    <script>
+        // Generate floating hearts
+        function generateHearts() {
+            const background = document.getElementById('heartsBackground');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+                background.appendChild(heart);
+            }
+        }
+
+        function answerYes() {
+            const response = document.getElementById('response');
+            response.innerHTML = `
+                <div style="font-size: 4rem; margin-top: 20px;">
+                    <div style="animation: dance 0.6s ease-in-out infinite;">🐼</div>
+                </div>
+            `;
+            response.className = 'response yes';
+            response.style.display = 'block';
+            createConfetti();
+            triggerHearts();
+
+            // Usuń istniejące przyciski TAK/NIE
+            const btns = document.querySelector('.buttons-container');
+            if (btns) btns.remove();
+
+            // Dodaj przycisk informacyjny "Co Cię może czekać?"
+            const container = document.querySelector('.container');
+            const infoBtn = document.createElement('button');
+            infoBtn.className = 'btn btn-info';
+            infoBtn.textContent = 'Co Cię może czekać?';
+            infoBtn.style.marginTop = '20px';
+            infoBtn.onclick = showList;
+            container.appendChild(infoBtn);
+        }
+
+        function showList() {
+            const response = document.getElementById('response');
+            // pokaż krótką wiadomość, uruchom glitch na kontenerze
+            response.innerHTML = `
+                <div style="font-size:1.1rem; color:#333; background:#fff0f6; padding:15px; border-radius:12px;">
+                    Strona zaczyna się glitchować... 🐷
+                </div>
+            `;
+            response.className = 'response yes';
+            response.style.display = 'block';
+
+            const container = document.querySelector('.container');
+            if (container) container.classList.add('glitch');
+
+            // Po krótkim czasie "wyłącz" stronę i zostaw tylko wielką śmiejącą pandę
+            setTimeout(() => {
+                document.body.innerHTML = `
+                    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, #ff1493 0%, #ff69b4 50%);">
+                        <div style="text-align:center;">
+                            <div style="font-size:14rem; animation: dance 0.6s ease-in-out infinite;">🐼</div>
+                        </div>
+                    </div>
+                `;
+            }, 900);
+        }
+
+        function answerNo() {
+            const response = document.getElementById('response');
+            response.textContent = 'Spróbuję cię przekonać... 🥺';
+            response.className = 'response no';
+            response.style.display = 'block';
+        }
+
+        function moveButton() {
+            const noBtn = document.querySelector('.btn-no');
+            const randomX = (Math.random() - 0.5) * 300;
+            const randomY = (Math.random() - 0.5) * 300;
+            noBtn.style.position = 'relative';
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const noBtn = document.querySelector('.btn-no');
+            noBtn.addEventListener('mouseover', moveButton);
+            noBtn.addEventListener('touchstart', moveButton);
+        });
+
+        function createConfetti() {
+            const confettiPieces = ['❤️', '💖', '💗', '💝', '✨'];
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = confettiPieces[Math.floor(Math.random() * confettiPieces.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                confetti.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function triggerHearts() {
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-small';
+                heart.textContent = '❤️';
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = '20%';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        // CSS animation for confetti
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        generateHearts();
+    </script>
+</body>
+</html>
